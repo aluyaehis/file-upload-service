@@ -1,0 +1,28 @@
+generator client {
+    provider = "prisma-client"
+    output = "../src/generated/prisma"
+}
+
+datasource db {
+    provider = "postgresql"
+}
+
+enum FileStatus {
+    PENDING
+    PROCESSING
+    READY
+    FAILED
+}
+
+model File {
+    id String @id @default(uuid())
+    originalName String
+    mimeType String
+    size Int
+    storageKey String @unique
+    thumbnailKey String?
+    status FileStatus @default(PENDING)
+    error String?
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+}
