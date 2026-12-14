@@ -31,7 +31,7 @@ services:
 
   rustfs:
     image: rustfs/rustfs:latest
-    restart: unless-start
+    restart: unless-stopped
     environment:
       RUSTFS_ACCESS_KEY: rustfsadmin
       RUSTFS_SECRET_KEY: rustfsadmin
