@@ -11,7 +11,7 @@ export class FileService {
     ) {}
 
     async upload(file: Express.Multer.File) {
-        const storageKey = `originals/${randomUUID}`;
+        const storageKey = `originals/${randomUUID()}`;
 
         await this.storage.upload(storageKey, file.buffer, file.mimetype);
 
